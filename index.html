@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Minecraft Tierlist</title>
+    <style>
+        body { background: #121212; color: white; font-family: Arial; }
+        .search-bar { margin: 20px; }
+        .player-card { background: #1e1e1e; margin: 10px; padding: 10px; border-radius: 10px; display: flex; align-items: center; }
+        .player-card img { width: 50px; height: 50px; border-radius: 5px; }
+        .tiers { display: flex; gap: 10px; margin-left: auto; }
+        .tier-icon { width: 30px; height: 30px; }
+    </style>
+</head>
+<body>
+    <div class="search-bar">
+        <input type="text" id="search" placeholder="Wpisz nick..." onkeyup="searchPlayer()">
+    </div>
+    <div id="player-list"></div>
+
+    <script>
+        const players = [
+            { nick: 'janekv', punkty: 360, tiers: ['HT1', 'HT1', 'RHT1', 'RHT1', 'RLT1', 'LT3'] },
+            { nick: 'Obrotowiec', punkty: 246, tiers: ['HT1', 'RHT1', 'RHT2', 'RHT1', 'HT3'] },
+            { nick: 'orchite', punkty: 190, tiers: ['RHT1', 'RLT1', 'HT2', 'LT2', 'HT3', 'LT3'] },
+            { nick: 'Kosmap', punkty: 168, tiers: ['RHT1', 'HT2', 'RHT2', 'LT2', 'HT3', 'LT3'] },
+            { nick: 'TerribleDeath', punkty: 162, tiers: ['HT1', 'RHT1', 'RHT2', 'LT2', 'HT3', 'LT3'] },
+        ];
+
+        function searchPlayer() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const list = document.getElementById('player-list');
+            list.innerHTML = '';
+            players.filter(p => p.nick.toLowerCase().includes(query)).forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'player-card';
+                card.innerHTML = `
+                    <img src="skins/${p.nick}.png" onerror="this.src='skins/default.png'">
+                    <div style="margin-left: 10px;">
+                        <div>${p.nick}</div>
+                        <div>Punkty: ${p.punkty}</div>
+                    </div>
+                    <div class="tiers">
+                        ${p.tiers.map(tier => `<img src="icons/${tier}.png" class="tier-icon" onerror="this.src='icons/default.png'">`).join('')}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
